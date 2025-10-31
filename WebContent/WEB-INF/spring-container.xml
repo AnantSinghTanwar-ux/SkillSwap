@@ -17,6 +17,21 @@
 
 		<context:component-scan base-package="com.skillswap"></context:component-scan>
 
+		<!-- Property placeholder that prefers environment variables (DB_USERNAME / DB_PASSWORD)
+		    and falls back to classpath:db.properties for local development.
+		    This bean will also read system properties and environment variables.
+		-->
+		<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+			<property name="locations">
+				<list>
+					<value>classpath:db.properties</value>
+				</list>
+			</property>
+			<!-- Allow environment variables to override values (Spring 5 constant name) -->
+			<property name="systemPropertiesModeName" value="SYSTEM_PROPERTIES_MODE_OVERRIDE"/>
+			<property name="searchSystemEnvironment" value="true"/>
+			<property name="ignoreUnresolvablePlaceholders" value="true"/>
+		</bean>
 		<mvc:annotation-driven/>
 		
 		<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
@@ -38,8 +53,9 @@
 		
 			<property name="driverClass" value="com.mysql.cj.jdbc.Driver"></property>
 			<property name="jdbcUrl" value="jdbc:mysql://localhost:3306/skillswap"></property>
-			<property name="user" value="root"></property>
-			<property name="password" value=""></property>
+			<!-- Prefer environment variables DB_USERNAME / DB_PASSWORD, fall back to db.properties -->
+			<property name="user" value="${DB_USERNAME:${db.username}}"></property>
+			<property name="password" value="${DB_PASSWORD:${db.password}}"></property>
 		
 			<property name="initialPoolSize" value="5"></property>
 			<property name="minPoolSize" value="5"></property>

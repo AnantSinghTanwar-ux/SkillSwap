@@ -1,10 +1,13 @@
 package com.skillswap.service;
 
+import java.util.List;
+
 import com.skillswap.model.Message;
 
 public interface MessageService {
-	
-	public void saveMessage(Message message); // to save a new message
 
+	Message saveMessage(Message message);
+
+	List<Message> getMessagesForChat(int chatId);
 
 }

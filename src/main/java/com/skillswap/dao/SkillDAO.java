@@ -7,12 +7,17 @@ import com.skillswap.model.SkillsWanted;
 
 public interface SkillDAO {
 
-	
-	public int getSkillsOfferedById(int id);  
-	public int getSkillsWantedById(int id);  
-	
+	public int getSkillsOfferedById(int id);
+
+	public int getSkillsWantedById(int id);
+
 	public List<Skill> findAll();
+
 	public Skill getSkillByName(String skillName);
-    public SkillsWanted addSkillWanted(int userId,String skill); 
+
+	public SkillsWanted addSkillWanted(int userId, String skill);
+
 	public Skill findById(Integer id);
+
+	public void save(Skill skill);
 }

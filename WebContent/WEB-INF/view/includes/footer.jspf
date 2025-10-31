@@ -1,0 +1,3 @@
+<footer class="footer">
+    <p>&copy; ${pageContext.request.serverName} SkillSwap. Built to connect learners and mentors worldwide.</p>
+</footer>

@@ -5,82 +5,80 @@
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<title>Registrar</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <title>SkillSwap · Create account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+          integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/main.css">
 </head>
-<body>
+<body class="auth-layout">
 
- <div class="d-flex justify-content-center align-items-center vh-100">
- 
-        <f:form action="register" modelAttribute="user" class="container p-4 shadow rounded bg-light" style="max-width: 400px;" method="post" >
-            <div class="form-group row">
-                <div class="col">
-                    <label for="firstName">First Name</label>
-                    <f:input type="text" path="firstName" class="form-control" id="firstName" placeholder="Enter first name"/>
+<div class="auth-shell">
+    <header class="auth-header">
+        <a href="${pageContext.request.contextPath}/user/home">SkillSwap</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </header>
+
+    <section class="auth-card">
+        <h1>Create your account</h1>
+        <p>Let us know how to reach you so you can start swapping skills.</p>
+
+        <f:form action="register" method="post" modelAttribute="user" cssClass="auth-form">
+            <div class="form-row">
+                <div class="form-group col-sm-6">
+                    <label for="signup-firstname">First name</label>
+                    <f:input path="firstName" id="signup-firstname" cssClass="form-control" placeholder="Jane" />
                 </div>
-                <div class="col">
-                    <label for="lastName">Last Name</label>
-                    <f:input type="text" path="lastName" class="form-control" id="lastName" placeholder="Enter last name"/>
+                <div class="form-group col-sm-6">
+                    <label for="signup-lastname">Last name</label>
+                    <f:input path="lastName" id="signup-lastname" cssClass="form-control" placeholder="Doe" />
                 </div>
             </div>
-
 
             <div class="form-group">
-                <label for="exampleInputEmail1">Email address</label>
-                <f:input type="email" path="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Email address"/>
-            </div>
-            
-            <div class="form-group mt-3">
-                <label for="exampleInputPassword1">Password</label>
-                <f:input type="password" path="password" class="form-control" id="exampleInputPassword1" placeholder="Password"/>
+                <label for="signup-email">Email address</label>
+                <f:input path="email" id="signup-email" cssClass="form-control" type="email" autocomplete="email" placeholder="you@example.com" />
             </div>
 
-           <c:if test="${not empty errorFN}">
-				<div class="alert alert-danger mt-3">
-				    ${errorFN}
-				</div>
-			</c:if>
-			
-			<c:if test="${not empty errorLN}">
-				<div class="alert alert-danger mt-3">
-				    ${errorLN}
-				</div>
-			</c:if>
-			
-			
-			<c:if test="${not empty errorE}">
-				<div class="alert alert-danger mt-3">
-				    ${errorE}
-				</div>
-			</c:if>
-			
-            <c:if test="${not empty errorP}">
-		        <div class="alert alert-danger mt-3">
-		            ${errorP}
-		        </div>
-    		</c:if>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <f:password path="password" id="signup-password" cssClass="form-control" autocomplete="new-password" placeholder="Pick a strong password" />
+            </div>
 
-			<c:if test="${not empty errorEE}">
-				<div class="alert alert-danger mt-3">
-				    ${errorEE}
-				</div>
-			</c:if>
-    		
-    		
-    	
-            <button type="submit" class="btn btn-dark mt-4 w-100">Sign Up</button>
+		<c:if test="${not empty errorFN}">
+			<div class="alert alert-danger mt-3" role="alert">${errorFN}</div>
+		</c:if>
+
+		<c:if test="${not empty errorLN}">
+			<div class="alert alert-danger mt-3" role="alert">${errorLN}</div>
+		</c:if>
+
+		<c:if test="${not empty errorE}">
+			<div class="alert alert-danger mt-3" role="alert">${errorE}</div>
+		</c:if>
+
+		<c:if test="${not empty errorP}">
+			<div class="alert alert-danger mt-3" role="alert">${errorP}</div>
+		</c:if>
+
+		<c:if test="${not empty errorEE}">
+			<div class="alert alert-danger mt-3" role="alert">${errorEE}</div>
+		</c:if>
+
+            <button type="submit" class="btn btn-primary-modern mt-4">Create account</button>
         </f:form>
-    </div>
+    </section>
 
-</body>
+    <p class="auth-footer">Already have an account? <a href="${pageContext.request.contextPath}/user/login">Sign in</a></p>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
-    crossorigin="anonymous"></script>
+        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+        crossorigin="anonymous"></script>
+<script src="${pageContext.request.contextPath}/resources/js/app.js"></script>
 
-
+</body>
 </html>

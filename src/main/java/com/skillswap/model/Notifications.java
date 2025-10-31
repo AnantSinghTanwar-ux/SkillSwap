@@ -3,17 +3,17 @@ package com.skillswap.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "notifications")
@@ -23,25 +23,24 @@ public class Notifications {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id")
 	private int id;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "sender_id")
 	private User sender;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "receiver_id")
 	private User receiver;
-	
+
 	@ManyToOne
 	@JoinColumn(name = "skill_id")
 	private Skill skill;
-	
-	
+
 	@OneToMany(mappedBy = "notifications", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<Request> requests;
-	
-	
-	public Notifications() {}
+
+	public Notifications() {
+	}
 
 	public Notifications(User sender, User receiver, Skill skill, List<Request> requests) {
 		this.sender = sender;
@@ -89,20 +88,14 @@ public class Notifications {
 	public void setRequests(List<Request> requests) {
 		this.requests = requests;
 	}
-	
-	
-	public void addRequest(Request request ) {
-		if(this.requests == null) {
+
+	public void addRequest(Request request) {
+		if (this.requests == null) {
 			this.requests = new ArrayList<Request>();
 		}
-		
+
 		this.requests.add(request);
 		request.setNotifications(this);
 	}
-	
-	
-	
-	
-	
-	
+
 }

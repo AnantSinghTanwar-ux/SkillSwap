@@ -11,14 +11,13 @@ import com.skillswap.model.Skill;
 import com.skillswap.model.SkillsWanted;
 
 @Service
-public class SkillServiceImpl implements SkillService{
-	
+public class SkillServiceImpl implements SkillService {
+
 	@Autowired
 	private SkillDAO skillDao;
-	
-	
-	public SkillServiceImpl() {}
 
+	public SkillServiceImpl() {
+	}
 
 	@Override
 	@Transactional
@@ -26,13 +25,11 @@ public class SkillServiceImpl implements SkillService{
 		return skillDao.getSkillsOfferedById(id);
 	}
 
-
 	@Override
 	@Transactional
 	public int getSkillsWantedById(int id) {
 		return skillDao.getSkillsWantedById(id);
 	}
-
 
 	@Override
 	@Transactional
@@ -40,15 +37,11 @@ public class SkillServiceImpl implements SkillService{
 		return skillDao.findAll();
 	}
 
-
 	@Override
 	@Transactional
 	public Skill getSkillByName(String skillName) {
 		return skillDao.getSkillByName(skillName);
 	}
-
-
-	
 
 	@Override
 	@Transactional
@@ -56,24 +49,16 @@ public class SkillServiceImpl implements SkillService{
 		return skillDao.addSkillWanted(userId, skill);
 	}
 
-
 	@Override
 	@Transactional
 	public Skill searchById(Integer id) {
 		return skillDao.findById(id);
 	}
 
-
-	
-
-
-	
-	
-
-	
-	
-	
-	
-	
+	@Override
+	@Transactional
+	public void save(Skill skill) {
+		skillDao.save(skill);
+	}
 
 }

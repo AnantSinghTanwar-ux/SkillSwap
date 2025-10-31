@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.Hibernate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,8 +13,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.skillswap.dao.UserDAO;
 import com.skillswap.model.Chat;
 import com.skillswap.model.Message;
-import com.skillswap.model.Notifications;
-import com.skillswap.model.Request;
 import com.skillswap.model.Skill;
 import com.skillswap.model.SkillsOffered;
 import com.skillswap.model.SkillsWanted;
@@ -112,10 +111,19 @@ public class UserServiceImp implements UserService {
 	@Transactional
 	public User findByEmail(String email) {
 		User user =  userDao.findByEmail(email);
-		 
-		 user.getSkillsOffereds().size();
-		 user.getSkillsWanteds().size();
-		 return user;
+		if (user != null) {
+			user.getSkillsOffereds().forEach(offered -> {
+				if (offered.getSkill() != null) {
+					Hibernate.initialize(offered.getSkill());
+				}
+			});
+			user.getSkillsWanteds().forEach(wanted -> {
+				if (wanted.getSkill() != null) {
+					Hibernate.initialize(wanted.getSkill());
+				}
+			});
+		}
+		return user;
 	}
 
 	@Override

@@ -183,9 +183,10 @@
       </div>
 
       <!-- زر الحفظ -->
-      <div class="d-flex justify-content-end mt-3">
-        <button type="submit" class="btn btn-primary px-4">Save</button>
-      </div>
+            <div class="d-flex justify-content-between mt-3">
+                <a href="${pageContext.request.contextPath}/user/dashboard" class="btn btn-outline-secondary px-4">Back to Dashboard</a>
+                <button type="submit" class="btn btn-primary px-4">Save</button>
+            </div>
     </f:form>
   </div>
             

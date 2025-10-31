@@ -5,45 +5,53 @@
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
     
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<title>Login</title>
-
- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
-        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <title>SkillSwap · Sign in</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+          integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/main.css">
 </head>
+<body class="auth-layout">
 
-<body>
+<div class="auth-shell">
+    <header class="auth-header">
+        <a href="${pageContext.request.contextPath}/user/home">SkillSwap</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme"></button>
+    </header>
 
-    <div class="d-flex justify-content-center align-items-center vh-100">
-        <f:form action="login" method="post" modelAttribute="user" class="container p-4 shadow rounded bg-light" style="max-width: 400px;">
+    <section class="auth-card">
+        <h1>Welcome back</h1>
+        <p>Sign in to continue exchanging skills with the community.</p>
+
+        <f:form action="login" method="post" modelAttribute="user" cssClass="auth-form">
             <div class="form-group">
-                <label for="exampleInputEmail1">Email address</label>
-                <f:input type="email" class="form-control" path="email" id="exampleInputEmail1" aria-describedby="emailHelp"/>
-            </div>
-            <div class="form-group mt-3">
-                <label for="exampleInputPassword1">Password</label>
-                <f:input type="password" path="password" class="form-control" id="exampleInputPassword1"/>
+                <label for="signin-email">Email address</label>
+                <f:input path="email" id="signin-email" cssClass="form-control" type="email" autocomplete="email" />
             </div>
 
-            <!-- Error message -->
-            <div id="errorMessage" class="alert alert-danger mt-3 d-none">
-                Incorrect email or password!
+            <div class="form-group">
+                <label for="signin-password">Password</label>
+                <f:password path="password" id="signin-password" cssClass="form-control" autocomplete="current-password" />
             </div>
 
 			<c:if test="${not empty loginError}">
- 				  <div class="alert alert-danger">${loginError}</div>
+				<div class="alert alert-danger mt-3" role="alert">${loginError}</div>
 			</c:if>
-			
 
-            <button type="submit" class="btn btn-primary mt-4 w-100">Sign In</button>
+            <button type="submit" class="btn btn-primary-modern mt-4">Sign in</button>
         </f:form>
-    </div>
+    </section>
+
+    <p class="auth-footer">New to SkillSwap? <a href="${pageContext.request.contextPath}/user/register">Create an account</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+        crossorigin="anonymous"></script>
+<script src="${pageContext.request.contextPath}/resources/js/app.js"></script>
 
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
-    crossorigin="anonymous"></script>
-
 </html>
