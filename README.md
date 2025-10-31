@@ -53,7 +53,7 @@ SkillSwap/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/abanoubwagim/SkillSwap.git
+   git clone https://github.com/AnantSinghTanwar-ux/SkillSwap.git
    cd SkillSwap
    ```
 
